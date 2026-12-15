@@ -50,6 +50,7 @@ final _formatPatterns = {
 ///
 /// Parameters:
 /// * [email] (required) - The email address to validate (e.g., support@myspace.com) [format: email]
+/// * [domainAge] - Set to true to add domainAgeDays and domainCreated from the domain's registry record (adds a registry lookup to the call)
 class EmailvalidatorClient {
   final String apiKey;
   final String baseUrl;
@@ -58,6 +59,7 @@ class EmailvalidatorClient {
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
     'email': ValidationRule(type: 'string', required: true, format: 'email'),
+    'domainAge': ValidationRule(type: 'boolean', required: false),
   };
 
   EmailvalidatorClient(this.apiKey, {

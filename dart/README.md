@@ -1,6 +1,6 @@
 # Email Validator API - Dart/Flutter Client
 
-Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, flags disposable, role and free-provider addresses, and returns a normalized address for spotting duplicates. Paid plans add a risk score, typo correction, the mail provider and what a role mailbox is for (support, billing, noreply and so on).
+Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, and flags disposable, role and free-provider addresses. Paid plans add a risk score, typo correction, the mail provider, role purpose, DMARC and SPF policies, a random-username flag, and domain age with domainAge=true.
 
 [![pub package](https://img.shields.io/pub/v/apiverve_emailvalidator.svg)](https://pub.dev/packages/apiverve_emailvalidator)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_emailvalidator: ^1.2.7
+  apiverve_emailvalidator: ^1.2.8
 ```
 
 Then run:
@@ -34,7 +34,8 @@ void main() async {
 
   try {
     final response = await client.execute({
-      'email': 'support@myspace.com'
+      'email': 'support@myspace.com',
+      'domainAge': true
     });
 
     print('Status: ${response.status}');
@@ -75,7 +76,13 @@ void main() async {
     "isSecurityGateway": true,
     "roleCategory": "support",
     "riskScore": 10,
-    "riskLevel": "low"
+    "riskLevel": "low",
+    "dmarcPolicy": "quarantine",
+    "dmarcEnforced": true,
+    "spfPolicy": "-all",
+    "spfStrict": true,
+    "isUsernameSuspicious": false,
+    "usernameGibberishScore": 0.25
   }
 }
 ```

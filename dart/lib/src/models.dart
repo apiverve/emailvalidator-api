@@ -80,6 +80,12 @@ class EmailvalidatorData {
   String? roleCategory;
   num? riskScore;
   String? riskLevel;
+  String? dmarcPolicy;
+  bool? dmarcEnforced;
+  String? spfPolicy;
+  bool? spfStrict;
+  bool? isUsernameSuspicious;
+  num? usernameGibberishScore;
 
   EmailvalidatorData({
     this.email,
@@ -106,6 +112,12 @@ class EmailvalidatorData {
     this.roleCategory,
     this.riskScore,
     this.riskLevel,
+    this.dmarcPolicy,
+    this.dmarcEnforced,
+    this.spfPolicy,
+    this.spfStrict,
+    this.isUsernameSuspicious,
+    this.usernameGibberishScore,
   });
 
   factory EmailvalidatorData.fromJson(Map<String, dynamic> json) => EmailvalidatorData(
@@ -133,17 +145,26 @@ class EmailvalidatorData {
       roleCategory: json['roleCategory'],
       riskScore: json['riskScore'],
       riskLevel: json['riskLevel'],
+      dmarcPolicy: json['dmarcPolicy'],
+      dmarcEnforced: json['dmarcEnforced'],
+      spfPolicy: json['spfPolicy'],
+      spfStrict: json['spfStrict'],
+      isUsernameSuspicious: json['isUsernameSuspicious'],
+      usernameGibberishScore: json['usernameGibberishScore'],
     );
 }
 
 class EmailvalidatorRequest {
   String email;
+  bool? domainAge;
 
   EmailvalidatorRequest({
     required this.email,
+    this.domainAge,
   });
 
   Map<String, dynamic> toJson() => {
       'email': email,
+      if (domainAge != null) 'domainAge': domainAge,
     };
 }
