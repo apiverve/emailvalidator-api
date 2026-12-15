@@ -30,7 +30,7 @@ class emailvalidatorWrapper {
         this.baseURL = 'https://api.apiverve.com/v1/emailvalidator';
 
         // Validation rules for parameters (generated from schema)
-        this.validationRules = {"email":{"type":"string","required":true,"format":"email"}};
+        this.validationRules = {"email":{"type":"string","required":true,"format":"email"},"domainAge":{"type":"boolean","required":false}};
     }
 
     /**

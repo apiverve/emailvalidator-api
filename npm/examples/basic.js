@@ -15,7 +15,8 @@ const api = new emailvalidatorAPI({
 
 // Example query
 var query = {
-  email: "support@myspace.com"
+  email: "support@myspace.com",
+  domainAge: true
 };
 
 // Make the API request using callback

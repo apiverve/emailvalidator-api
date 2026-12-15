@@ -1,6 +1,6 @@
 # Email Validator API
 
-Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, flags disposable, role and free-provider addresses, and returns a normalized address for spotting duplicates. Paid plans add a risk score, typo correction, the mail provider and what a role mailbox is for (support, billing, noreply and so on).
+Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, and flags disposable, role and free-provider addresses. Paid plans add a risk score, typo correction, the mail provider, role purpose, DMARC and SPF policies, a random-username flag, and domain age with domainAge=true.
 
 [![npm version](https://img.shields.io/npm/v/@apiverve/emailvalidator.svg)](https://www.npmjs.com/package/@apiverve/emailvalidator)
 
@@ -57,7 +57,8 @@ Using the API is simple. All you have to do is make a request. The API will retu
 
 ```javascript
 var query = {
-  email: "support@myspace.com"
+  email: "support@myspace.com",
+  domainAge: true
 };
 
 api.execute(query, function (error, data) {
@@ -77,7 +78,8 @@ You can also use promises to make requests. The API returns a promise that you c
 
 ```javascript
 var query = {
-  email: "support@myspace.com"
+  email: "support@myspace.com",
+  domainAge: true
 };
 
 api.execute(query)
@@ -98,7 +100,8 @@ You can also use async/await to make requests. The API returns a promise that yo
 ```javascript
 async function makeRequest() {
     var query = {
-  email: "support@myspace.com"
+  email: "support@myspace.com",
+  domainAge: true
 };
 
     try {
@@ -142,7 +145,13 @@ async function makeRequest() {
     "isSecurityGateway": true,
     "roleCategory": "support",
     "riskScore": 10,
-    "riskLevel": "low"
+    "riskLevel": "low",
+    "dmarcPolicy": "quarantine",
+    "dmarcEnforced": true,
+    "spfPolicy": "-all",
+    "spfStrict": true,
+    "isUsernameSuspicious": false,
+    "usernameGibberishScore": 0.25
   }
 }
 ```

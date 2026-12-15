@@ -25,30 +25,36 @@ declare module '@apiverve/emailvalidator' {
 
 
   interface EmailValidatorData {
-      email:               null | string;
-      domain:              null | string;
-      username:            null | string;
-      isRegexValid:        boolean | null;
-      hasTypo:             boolean | null;
-      isMXValid:           boolean | null;
-      isValid:             boolean | null;
-      isFreeEmail:         boolean | null;
-      isCompanyEmail:      boolean | null;
-      isDisposable:        boolean | null;
-      isRoleAccount:       boolean | null;
-      mxRecord:            null | string;
-      isNullMX:            boolean | null;
-      canReceiveMail:      boolean | null;
-      hasSPF:              boolean | null;
-      hasDmarc:            boolean | null;
-      isSubaddressed:      boolean | null;
-      normalizedEmail:     null | string;
-      suggestedCorrection: null;
-      mailProvider:        null | string;
-      isSecurityGateway:   boolean | null;
-      roleCategory:        null | string;
-      riskScore:           number | null;
-      riskLevel:           null | string;
+      email:                  null | string;
+      domain:                 null | string;
+      username:               null | string;
+      isRegexValid:           boolean | null;
+      hasTypo:                boolean | null;
+      isMXValid:              boolean | null;
+      isValid:                boolean | null;
+      isFreeEmail:            boolean | null;
+      isCompanyEmail:         boolean | null;
+      isDisposable:           boolean | null;
+      isRoleAccount:          boolean | null;
+      mxRecord:               null | string;
+      isNullMX:               boolean | null;
+      canReceiveMail:         boolean | null;
+      hasSPF:                 boolean | null;
+      hasDmarc:               boolean | null;
+      isSubaddressed:         boolean | null;
+      normalizedEmail:        null | string;
+      suggestedCorrection:    null;
+      mailProvider:           null | string;
+      isSecurityGateway:      boolean | null;
+      roleCategory:           null | string;
+      riskScore:              number | null;
+      riskLevel:              null | string;
+      dmarcPolicy:            null | string;
+      dmarcEnforced:          boolean | null;
+      spfPolicy:              null | string;
+      spfStrict:              boolean | null;
+      isUsernameSuspicious:   boolean | null;
+      usernameGibberishScore: number | null;
   }
 
   export default class emailvalidatorWrapper {
