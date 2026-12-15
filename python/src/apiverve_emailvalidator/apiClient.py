@@ -24,7 +24,8 @@ class ValidationError(EmailvalidatorAPIClientError):
 class EmailvalidatorAPIClient:
     # Validation rules for parameters (generated from schema)
     VALIDATION_RULES = {
-        "email": {"type": "string", "required": True, "format": "email"}
+        "email": {"type": "string", "required": True, "format": "email"},
+        "domainAge": {"type": "boolean", "required": False}
     }
 
     # Format validation patterns

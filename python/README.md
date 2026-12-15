@@ -1,7 +1,7 @@
 Email Validator API
 ============
 
-Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, flags disposable, role and free-provider addresses, and returns a normalized address for spotting duplicates. Paid plans add a risk score, typo correction, the mail provider and what a role mailbox is for (support, billing, noreply and so on).
+Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, and flags disposable, role and free-provider addresses. Paid plans add a risk score, typo correction, the mail provider, role purpose, DMARC and SPF policies, a random-username flag, and domain age with domainAge=true.
 
 
 [![PyPI version](https://img.shields.io/pypi/v/apiverve-emailvalidator.svg)](https://pypi.org/project/apiverve-emailvalidator/)
@@ -43,7 +43,10 @@ from apiverve_emailvalidator.apiClient import EmailvalidatorAPIClient
 # Initialize the client with your APIVerve API key
 api = EmailvalidatorAPIClient("[YOUR_API_KEY]")
 
-query = { "email": "support@myspace.com" }
+query = {
+    "email": "support@myspace.com",
+    "domainAge": true
+}
 
 try:
     # Make the API call
@@ -81,7 +84,10 @@ Using the API client, you can perform requests to the API.
 ###### Define Query
 
 ```python
-query = { "email": "support@myspace.com" }
+query = {
+    "email": "support@myspace.com",
+    "domainAge": true
+}
 ```
 
 ###### Simple Request
@@ -124,7 +130,13 @@ print(result)
     "isSecurityGateway": true,
     "roleCategory": "support",
     "riskScore": 10,
-    "riskLevel": "low"
+    "riskLevel": "low",
+    "dmarcPolicy": "quarantine",
+    "dmarcEnforced": true,
+    "spfPolicy": "-all",
+    "spfStrict": true,
+    "isUsernameSuspicious": false,
+    "usernameGibberishScore": 0.25
   }
 }
 ```
@@ -142,7 +154,10 @@ from apiverve_emailvalidator.apiClient import EmailvalidatorAPIClient, Emailvali
 
 api = EmailvalidatorAPIClient("[YOUR_API_KEY]")
 
-query = { "email": "support@myspace.com" }
+query = {
+    "email": "support@myspace.com",
+    "domainAge": true
+}
 
 try:
     result = api.execute(query)
@@ -163,7 +178,10 @@ from apiverve_emailvalidator.apiClient import EmailvalidatorAPIClient, Emailvali
 
 api = EmailvalidatorAPIClient("[YOUR_API_KEY]")
 
-query = { "email": "support@myspace.com" }
+query = {
+    "email": "support@myspace.com",
+    "domainAge": true
+}
 
 try:
     result = api.execute(query)
@@ -197,7 +215,10 @@ The client supports the context manager protocol for automatic resource cleanup:
 ```python
 from apiverve_emailvalidator.apiClient import EmailvalidatorAPIClient, EmailvalidatorAPIClientError
 
-query = { "email": "support@myspace.com" }
+query = {
+    "email": "support@myspace.com",
+    "domainAge": true
+}
 
 # Using context manager ensures proper cleanup
 with EmailvalidatorAPIClient("[YOUR_API_KEY]") as api:
@@ -223,7 +244,10 @@ from apiverve_emailvalidator.apiClient import EmailvalidatorAPIClient
 # Enable debug mode
 api = EmailvalidatorAPIClient("[YOUR_API_KEY]", debug=True)
 
-query = { "email": "support@myspace.com" }
+query = {
+    "email": "support@myspace.com",
+    "domainAge": true
+}
 
 # Debug information will be printed to console
 result = api.execute(query)
@@ -238,7 +262,10 @@ from apiverve_emailvalidator.apiClient import EmailvalidatorAPIClient
 
 api = EmailvalidatorAPIClient("[YOUR_API_KEY]")
 
-query = { "email": "support@myspace.com" }
+query = {
+    "email": "support@myspace.com",
+    "domainAge": true
+}
 
 try:
     result = api.execute(query)
