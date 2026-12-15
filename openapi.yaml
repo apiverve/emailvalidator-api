@@ -5,10 +5,10 @@ info:
     Email Validator is an email validation API that checks whether an address is
     well-formed, whether its domain can receive mail, and whether it is safe to
     accept. It validates the format, resolves MX records, checks for SPF and
-    DMARC, flags disposable, role and free-provider addresses, and returns a
-    normalized address for spotting duplicates. Paid plans add a risk score,
-    typo correction, the mail provider and what a role mailbox is for (support,
-    billing, noreply and so on).
+    DMARC, and flags disposable, role and free-provider addresses. Paid plans
+    add a risk score, typo correction, the mail provider, role purpose, DMARC
+    and SPF policies, a random-username flag, and domain age with
+    domainAge=true.
   termsOfService: https://apiverve.com/terms/
   contact:
     name: APIVerve Support
@@ -34,6 +34,15 @@ paths:
           required: true
           description: The email address to validate (e.g., support@myspace.com)
           example: support@myspace.com
+        - name: domainAge
+          in: query
+          schema:
+            type: boolean
+          required: false
+          description: >-
+            Set to true to add domainAgeDays and domainCreated from the domain's
+            registry record (adds a registry lookup to the call)
+          example: true
       responses:
         '200':
           description: Successful Response
@@ -79,6 +88,12 @@ paths:
                   roleCategory: support
                   riskScore: 10
                   riskLevel: low
+                  dmarcPolicy: quarantine
+                  dmarcEnforced: true
+                  spfPolicy: -all
+                  spfStrict: true
+                  isUsernameSuspicious: false
+                  usernameGibberishScore: 0.25
         '401':
           description: Your request was not authorized, or your API Key was invalid
         '404':
