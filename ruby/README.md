@@ -1,6 +1,6 @@
 # Email Validator API - Ruby Gem
 
-Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, flags disposable, role and free-provider addresses, and returns a normalized address for spotting duplicates. Paid plans add a risk score, typo correction, the mail provider and what a role mailbox is for (support, billing, noreply and so on).
+Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, and flags disposable, role and free-provider addresses. Paid plans add a risk score, typo correction, the mail provider, role purpose, DMARC and SPF policies, a random-username flag, and domain age with domainAge=true.
 
 ## Installation
 
@@ -35,7 +35,10 @@ require 'apiverve_emailvalidator'
 client = APIVerve::Emailvalidator::Client.new(api_key: "YOUR_API_KEY")
 
 # Make a request
-response = client.execute({ email: "support@myspace.com" })
+response = client.execute({
+  email: "support@myspace.com",
+  domainAge: true
+})
 
 # Print the response
 puts response
@@ -46,7 +49,7 @@ puts response
 
 ```ruby
 begin
-  response = client.execute({ email: "support@myspace.com" })
+  response = client.execute({ email: "support@myspace.com", domainAge: true })
   puts response["data"]
 rescue APIVerve::Emailvalidator::ValidationError => e
   puts "Validation error: #{e.errors.join(', ')}"
@@ -96,7 +99,13 @@ client = APIVerve::Emailvalidator::Client.new(
     "isSecurityGateway": true,
     "roleCategory": "support",
     "riskScore": 10,
-    "riskLevel": "low"
+    "riskLevel": "low",
+    "dmarcPolicy": "quarantine",
+    "dmarcEnforced": true,
+    "spfPolicy": "-all",
+    "spfStrict": true,
+    "isUsernameSuspicious": false,
+    "usernameGibberishScore": 0.25
   }
 }
 ```
