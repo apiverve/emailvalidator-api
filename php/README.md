@@ -1,6 +1,6 @@
 # Email Validator API - PHP Package
 
-Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, flags disposable, role and free-provider addresses, and returns a normalized address for spotting duplicates. Paid plans add a risk score, typo correction, the mail provider and what a role mailbox is for (support, billing, noreply and so on).
+Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, and flags disposable, role and free-provider addresses. Paid plans add a risk score, typo correction, the mail provider, role purpose, DMARC and SPF policies, a random-username flag, and domain age with domainAge=true.
 
 ## Installation
 
@@ -27,7 +27,10 @@ use APIVerve\Emailvalidator\Client;
 $client = new Client('YOUR_API_KEY');
 
 // Make a request
-$response = $client->execute(['email' => 'support@myspace.com']);
+$response = $client->execute([
+    'email' => 'support@myspace.com',
+    'domainAge' => true
+]);
 
 // Print the response
 print_r($response);
@@ -42,7 +45,7 @@ use APIVerve\Emailvalidator\Exceptions\APIException;
 use APIVerve\Emailvalidator\Exceptions\ValidationException;
 
 try {
-    $response = $client->execute(['email' => 'support@myspace.com']);
+    $response = $client->execute(['email' => 'support@myspace.com', 'domainAge' => true]);
     print_r($response['data']);
 } catch (ValidationException $e) {
     echo "Validation error: " . implode(', ', $e->getErrors());
@@ -92,7 +95,13 @@ $client = new Client(
     "isSecurityGateway": true,
     "roleCategory": "support",
     "riskScore": 10,
-    "riskLevel": "low"
+    "riskLevel": "low",
+    "dmarcPolicy": "quarantine",
+    "dmarcEnforced": true,
+    "spfPolicy": "-all",
+    "spfStrict": true,
+    "isUsernameSuspicious": false,
+    "usernameGibberishScore": 0.25
   }
 }
 ```
