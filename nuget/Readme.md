@@ -1,7 +1,7 @@
 Email Validator API
 ============
 
-Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, flags disposable, role and free-provider addresses, and returns a normalized address for spotting duplicates. Paid plans add a risk score, typo correction, the mail provider and what a role mailbox is for (support, billing, noreply and so on).
+Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, and flags disposable, role and free-provider addresses. Paid plans add a risk score, typo correction, the mail provider, role purpose, DMARC and SPF policies, a random-username flag, and domain age with domainAge=true.
 
 
 [![NuGet version](https://img.shields.io/nuget/v/APIVerve.API.EmailValidator.svg)](https://www.nuget.org/packages/APIVerve.API.EmailValidator)
@@ -60,7 +60,8 @@ class Program
         var apiClient = new EmailValidatorAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new EmailValidatorQueryOptions {
-            Email = "support@myspace.com"
+            Email = "support@myspace.com",
+            DomainAge = true
         };
 
         // Make the API call
@@ -124,7 +125,8 @@ public class Example
         var apiClient = new EmailValidatorAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new EmailValidatorQueryOptions {
-            Email = "support@myspace.com"
+            Email = "support@myspace.com",
+            DomainAge = true
         };
 
         var response = await apiClient.ExecuteAsync(queryOptions);
@@ -156,7 +158,8 @@ public class Example
         var apiClient = new EmailValidatorAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new EmailValidatorQueryOptions {
-            Email = "support@myspace.com"
+            Email = "support@myspace.com",
+            DomainAge = true
         };
 
         var response = apiClient.Execute(queryOptions);
@@ -193,7 +196,8 @@ public class Example
         var apiClient = new EmailValidatorAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new EmailValidatorQueryOptions {
-            Email = "support@myspace.com"
+            Email = "support@myspace.com",
+            DomainAge = true
         };
 
         try
@@ -249,7 +253,8 @@ public class Example
         apiClient.SetRetryDelay(2000);     // Wait 2 seconds between retries
 
         var queryOptions = new EmailValidatorQueryOptions {
-            Email = "support@myspace.com"
+            Email = "support@myspace.com",
+            DomainAge = true
         };
 
         try
@@ -290,7 +295,8 @@ apiClient.AddCustomHeader("X-Custom-Header", "custom-value");
 apiClient.AddCustomHeader("X-Request-ID", Guid.NewGuid().ToString());
 
 var queryOptions = new EmailValidatorQueryOptions {
-    Email = "support@myspace.com"
+    Email = "support@myspace.com",
+    DomainAge = true
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -316,7 +322,8 @@ apiClient.SetLogger(message =>
 });
 
 var queryOptions = new EmailValidatorQueryOptions {
-    Email = "support@myspace.com"
+    Email = "support@myspace.com",
+    DomainAge = true
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -334,7 +341,8 @@ apiClient.SetMaxRetries(3);           // Retry up to 3 times (default: 0, max: 3
 apiClient.SetRetryDelay(1500);        // Wait 1.5 seconds between retries (default: 1000ms)
 
 var queryOptions = new EmailValidatorQueryOptions {
-    Email = "support@myspace.com"
+    Email = "support@myspace.com",
+    DomainAge = true
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -346,7 +354,8 @@ The API client implements `IDisposable` for proper resource cleanup:
 
 ```csharp
 var queryOptions = new EmailValidatorQueryOptions {
-    Email = "support@myspace.com"
+    Email = "support@myspace.com",
+    DomainAge = true
 };
 
 using (var apiClient = new EmailValidatorAPIClient("[YOUR_API_KEY]"))
@@ -389,7 +398,13 @@ using (var apiClient = new EmailValidatorAPIClient("[YOUR_API_KEY]"))
     "isSecurityGateway": true,
     "roleCategory": "support",
     "riskScore": 10,
-    "riskLevel": "low"
+    "riskLevel": "low",
+    "dmarcPolicy": "quarantine",
+    "dmarcEnforced": true,
+    "spfPolicy": "-all",
+    "spfStrict": true,
+    "isUsernameSuspicious": false,
+    "usernameGibberishScore": 0.25
   }
 }
 ```

@@ -67,7 +67,8 @@ namespace APIVerve.API.EmailValidator
         /// <summary>Validation rules for parameters</summary>
         private static readonly Dictionary<string, ValidationRule> _validationRules = new Dictionary<string, ValidationRule>
         {
-            { "email", new ValidationRule { Type = "string", Required = true, Format = "email" } }
+            { "email", new ValidationRule { Type = "string", Required = true, Format = "email" } },
+            { "domainAge", new ValidationRule { Type = "boolean", Required = false } }
         };
 
         /// <summary>Format validation patterns</summary>

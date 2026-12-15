@@ -103,6 +103,24 @@ namespace APIVerve.API.EmailValidator
 
         [JsonProperty("riskLevel")]
         public string RiskLevel { get; set; }
+
+        [JsonProperty("dmarcPolicy")]
+        public string DmarcPolicy { get; set; }
+
+        [JsonProperty("dmarcEnforced")]
+        public bool? DmarcEnforced { get; set; }
+
+        [JsonProperty("spfPolicy")]
+        public string SpfPolicy { get; set; }
+
+        [JsonProperty("spfStrict")]
+        public bool? SpfStrict { get; set; }
+
+        [JsonProperty("isUsernameSuspicious")]
+        public bool? IsUsernameSuspicious { get; set; }
+
+        [JsonProperty("usernameGibberishScore")]
+        public double? UsernameGibberishScore { get; set; }
     }
 
     public partial class Premium

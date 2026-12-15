@@ -15,5 +15,11 @@ namespace APIVerve.API.EmailValidator
         /// </summary>
         [JsonProperty("email")]
         public string Email { get; set; }
+
+        /// <summary>
+        /// Set to true to add domainAgeDays and domainCreated from the domain's registry record (adds a registry lookup to the call)
+        /// </summary>
+        [JsonProperty("domainAge")]
+        public bool? DomainAge { get; set; }
     }
 }
