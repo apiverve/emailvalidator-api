@@ -1,6 +1,6 @@
 {
   "name": "@apiverve/emailvalidator",
-  "version": "1.2.8",
+  "version": "1.2.9",
   "description": "Email Validator is an email validation API that checks whether an address is well-formed, whether its domain can receive mail, and whether it is safe to accept. It validates the format, resolves MX records, checks for SPF and DMARC, and flags disposable, role and free-provider addresses. Paid plans add a risk score, typo correction, the mail provider, role purpose, DMARC and SPF policies, a random-username flag, and domain age with domainAge=true.",
   "main": "index.js",
   "types": "index.d.ts",
